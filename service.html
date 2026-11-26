@@ -1,192 +1,247 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-   <head>
-      <!-- basic -->
-      <meta charset="utf-8">
-      <meta http-equiv="X-UA-Compatible" content="IE=edge">
-      <!-- mobile metas -->
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <meta name="viewport" content="initial-scale=1, maximum-scale=1">
-      <!-- site metas -->
-      <title>कृषि मित्र</title>
-      <meta name="keywords" content="">
-      <meta name="description" content="">
-      <meta name="author" content="">
-      <!-- bootstrap css -->
-      <link rel="stylesheet" href="css/bootstrap.min.css">
-      <!-- style css -->
-      <link rel="stylesheet" href="css/style.css">
-      <!-- Responsive-->
-      <link rel="stylesheet" href="css/responsive.css">
-      <!-- fevicon -->
-      <link rel="icon" href="images/fevicon.png" type="image/gif" />
-      <!-- Tweaks for older IEs-->
-      <link rel="stylesheet" href="css/owl.carousel.min.css">
-      <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
-      <link rel="stylesheet" href="css/bootstrap-datepicker.min.css">
-      <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script><![endif]-->
-   </head>
-   <!-- body -->
-   <body class="main-layout inner_page service_page">
-      <!-- loader  -->
-      <div class="loader_bg">
-         <div class="loader"><img src="images/loading.gif" alt="#"/></div>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services — कृषि मित्र (KrishiMitra)</title>
+  <meta name="description" content="Explore KrishiMitra services across 9 Indian languages: pesticide dosage checks, modern farming techniques, organic farming, and 24x7 AI assistance.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/chatwidget.css">
+</head>
+<body>
+  <header class="km-site-header">
+    <div class="km-container km-nav-inner">
+      <a class="km-brand" href="index.html">
+        <span class="km-brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2C7 6 5 11 5 15a7 7 0 0 0 14 0c0-4-2-9-7-13z"/>
+            <path d="M12 9v13"/>
+          </svg>
+        </span>
+        <span class="km-brand-text">
+          <span class="km-brand-title">कृषि <span>मित्र</span></span>
+          <span class="km-brand-sub">KrishiMitra AI</span>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="km-nav-links" id="km-nav-links">
+          <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+          <li><a href="about.html" data-i18n="nav_about">About</a></li>
+          <li><a class="active" href="service.html" data-i18n="nav_services">Services</a></li>
+          <li><a href="index.html#krishi-salah" data-i18n="nav_salah">Krishi Salah</a></li>
+          <li><a href="testimonial.html" data-i18n="nav_testimonials">Testimonials</a></li>
+          <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="km-nav-actions">
+        <select id="km-site-lang" class="km-lang-select" aria-label="Website Language"></select>
+        <button type="button" class="km-btn km-btn--primary km-btn--sm" data-ask-bot="" data-i18n="nav_cta">💬 Ask AI Assistant</button>
+        <button type="button" class="km-nav-toggle" id="km-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
       </div>
-      <!-- end loader -->
-      <div class="full_bg">
-         <!-- header -->
-         <header class="header-area">
-            <div class="container-fluid">
-               <div class="row d_flex">
-                  <div class=" col-md-2 col-sm-3">
-                     <div class="logo">
-                        <a href="index.html">कृषि<span>मित्र</span></a>
-                     </div>
-                  </div>
-                  <div class="col-md-8 col-sm-9">
-                     <div class="navbar-area">
-                        <nav class="site-navbar">
-                           <ul>
-                              <li><a href="index.html">Home</a></li>
-                              <li><a href="about.html">About</a></li>
-                              <li><a class="active" href="service.html">Service</a></li>
-                              <li><a href="testimonial.html">Testimonial</a></li>
-                              <li><a href="contact.html">Contact</a></li>
-                           </ul>
-                           <button class="nav-toggler">
-                           <span></span>
-                           </button>
-                        </nav>
-                     </div>
-                  </div>
-                  <div class="col-md-2 padd_0 d_none">
-                     <ul class="email text_align_right">
-                        </li>
-                     </ul>
-                  </div>
-               </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="km-page-hero">
+      <div class="km-container">
+        <span class="km-eyebrow" data-i18n="svc_eyebrow">Services</span>
+        <h1 data-i18n="svc_page_title">Smart Agricultural Advisory Services</h1>
+        <p data-i18n="svc_page_sub">
+          Every service card connects directly to the KrishiMitra AI Assistant in your preferred Indian language.
+        </p>
+      </div>
+    </section>
+
+    <section class="km-section km-section--soft">
+      <div class="km-container">
+        <div class="km-services-grid">
+          <article class="km-service-card">
+            <div class="km-service-thumb">
+              <img src="images/service1.jpg" alt="Farmer safely applying crop protection spray">
+              <span class="km-service-tag">Safety &amp; Dosage</span>
             </div>
-         </header>
-         <!-- end header inner -->
-      </div>
-      <!-- end about -->
-      <!-- services -->
-      <div class="services">
-         <div class="container">
-            <div class="row">
-               <div class="col-md-12">
-                  <div class="titlepage text_align_left">
-                     <span>हम क्या प्रदान करते हैं</span>
-                         <h2>SERVICES WE OFFER</h2>
-                  </div>
-               </div>
+            <div class="km-service-body">
+              <div class="km-service-hi">कीटाणु नाशक जानकारी और सर्वोत्तम प्रथाएँ</div>
+              <h3 data-i18n="svc1_title">Pesticide Information &amp; Best Practices</h3>
+              <p data-i18n="svc1_desc">
+                Understand exact spray dosages, Pre-Harvest Intervals (PHI), and eco-friendly options while avoiding banned chemicals in India.
+              </p>
+              <div class="km-service-actions">
+                <button type="button" class="km-btn km-btn--primary km-btn--sm" data-ask-bot="How do I safely calculate pesticide dosage and Pre-Harvest Interval?" data-i18n="ask_ai_btn">
+                  Ask AI →
+                </button>
+              </div>
             </div>
-            <div class="row">
-               <div class="col-md-4">
-                  <div class="services_box_main">
-                     <div  class="services_box text_align_left">
-                          <figure><img src="images/service1.jpg" alt="#"/></figure>
-                        <div class="veget">
-                           <h3>कीटाणु नाशक जानकारी और सर्वोत्तम प्रथाएँ <br>Pesticide Information & Best Practices</h3>
-                           <p>कीटाणु नाशक का उपयोग जटिल हो सकता है, लेकिन हम इसे सरल बनाने के लिए यहां हैं। विभिन्न प्रकार के कीटाणु नाशकों को समझने से लेकर उन्हें सुरक्षित और प्रभावी तरीके से कैसे लागू करें, हमारी Q&A सेक्शन में आपके कठिन सवालों के उत्तर दिए गए हैं। हम आपको सही कीटाणु नाशक चुनने, पारिस्थितिकी-संवेदनशील विकल्पों पर चर्चा करने, और रासायनिक उपयोग को कम करने के टिप्स देते हैं।</p>
-                        </div>
-                     </div>
-                     <a class="read_more" href="services.html">Read More</a>
-                  </div>
-               </div>
-               <div class="col-md-4">
-               <div class="services_box_main">
-                     <div  class="services_box text_align_left">
-                          <figure><img src="images/service2.jpg" alt="#"/></figure>
-                        <div class="veget">
-                           <h3>उन्नत कृषि तकनीकें<br>Advanced Farming Techniques</h3>
-                           <p>खेती में नवाचार उपज और स्थिरता बढ़ाने के लिए जरूरी है। हमारी साइट आधुनिक कृषि तकनीकों जैसे नो-टिल फार्मिंग, फसल चक्रण, सटीक कृषि, और वर्टिकल फार्मिंग पर विस्तृत मार्गदर्शन और समुदाय Q&A प्रदान करती है। हम आपको नवीनतम प्रौद्योगिकियों और विधियों के बारे में अपडेट रखते हैं, जो न केवल फसल की उपज बढ़ाती हैं, बल्कि पर्यावरणीय प्रभाव को भी कम करती हैं।</p>
-                        </div>
-                     </div>
-                     <a class="read_more" href="services.html">Read More</a>
-                  </div>
-               </div>
-               <div class="col-md-4">
-               <div class="services_box_main">
-                     <div  class="services_box text_align_left">
-                          <figure><img src="images/service3.jpg" alt="#"/></figure>
-                        <div class="veget">
-                           <h3>सतत कृषि<br>Sustainable Agriculture</h3>
-                           <p>स्थिरता हमारे मिशन का एक अभिन्न हिस्सा है। हम जैविक खेती, पर्माकल्चर, एग्रोइकोलॉजी और अन्य सतत पद्धतियों पर संसाधन प्रदान करते हैं, जो न केवल आपकी फसलों की रक्षा करती हैं, बल्कि भविष्य पीढ़ियों के लिए आपकी ज़मीन की सेहत को भी बढ़ावा देती हैं।</p>
-                        </div>
-                     </div>
-                     <a class="read_more" href="services.html">Read More</a>
-                  </div>
-               </div>
-               <div class="col-md-4">
-                  <div class="services_box_main">
-                        <div  class="services_box text_align_left">
-                             <figure><img src="images/service5.jpg" alt="#"/></figure>
-                           <div class="veget">
-                              <h3>🌾 फसल प्रबंधन के सुझाव<br>Crop Management Tips</h3>
-                              <p>फसल चयन, बुवाई तकनीक, कीट नियंत्रण, और सिंचाई से संबंधित विशेषज्ञ सलाह प्राप्त करें ताकि उपज और गुणवत्ता में सुधार हो सके।</p>
-                           </div>
-                        </div>
-                        <a class="read_more" href="services.html">Read More</a>
-                     </div>
-                    </div>
-                        <div class="services_box_main">
-                        <div  class="services_box text_align_left">
-                          <figure><img src="images/service4.jpg" alt="#"/></figure>
-                          <div class="veget">
-                               <h3>🌾 फसल प्रबंधन के सुझाव<br>Crop Management Tips</h3>
-                               <p>हमारे Azure QnA बॉट का उपयोग करें और अपनी कृषि से जुड़ी किसी भी समस्या का समाधान पाएं। चाहे वह मिट्टी की गुणवत्ता, उर्वरक उपयोग, या आधुनिक खेती की तकनीक हो, हमारा बॉट विश्वसनीय स्रोतों से तुरंत उत्तर प्रदान करता है।हमारे Azure QnA बॉट का उपयोग करें और अपनी कृषि से जुड़ी किसी भी समस्या का समाधान पाएं। चाहे वह मिट्टी की गुणवत्ता, उर्वरक उपयोग, या आधुनिक खेती की तकनीक हो, हमारा बॉट विश्वसनीय स्रोतों से तुरंत उत्तर प्रदान करता है।</p>
-                        </div>
-                     </div>
-                     <iframe src='https://webchat.botframework.com/embed/krishimitraai-bot?s=4dOwRFMD4QE.PUlgM0_gm3C9h6P2eyLTsh1XEEov1C7HGxGOIljPTcY'  style='min-width: 1000px; width: 100%; min-height: 600px;'></iframe>
-                  </div>
-             </div>
-          </div>
-      </div>
-      </div>
-      <!-- end contact -->
-      <!--  footer -->
-<footer>
-   <div class="footer">
-      <div class="container">
-         <div class="col-lg-3 col-md-6">
-            <div class="hedingh3 text_align_left">
-                  <h3> Explore</h3>
-                     <ul class="menu_footer">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="service.html">Service</a></li>
-                        <li><a href="testimonial.html">testimonials</a></li>
-                        <li><a href="contact.html">Contact us</a></li>
-                        </ul>
-                         </div>
-                         </div>
-               <div class="copyright">
-               <div class="container">
-                  <div class="row d_flex">
-                     <div class="col-md-8">
-                        <p>© 2024 All Rights Reserved.Design by rishabh and shruti</p>
-                     </div>
-                     <div class="col-md-4">
-                           <ul class="social_icon ">
-                              <li><a href="https://www.linkedin.com/in/rishabh-pathak-644ab221a/"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
-                              <li><a href="https://www.linkedin.com/in/shruti-singh-b014a2204/?trk=opento_sprofile_details"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
-                           </ul>
-                     </div>
-                  </div>
-               </div>
+          </article>
+
+          <article class="km-service-card">
+            <div class="km-service-thumb">
+              <img src="images/chose.jpg" alt="Precision crop monitoring field rover">
+              <span class="km-service-tag">Precision Tech</span>
             </div>
-         </div>
-      </footer>
-      <!-- end footer -->
-      <!-- Javascript files-->
-      <script src="js/jquery.min.js"></script>
-      <script src="js/bootstrap.bundle.min.js"></script>
-      <script src="js/jquery-3.0.0.min.js"></script>
-      <script src="js/owl.carousel.min.js"></script>
-      <script src="js/bootstrap-datepicker.min.js"></script>
-      <script src="js/custom.js"></script>
-   </body>
+            <div class="km-service-body">
+              <div class="km-service-hi">उन्नत कृषि तकनीकें</div>
+              <h3 data-i18n="svc2_title">Advanced Farming Techniques</h3>
+              <p data-i18n="svc2_desc">
+                Adopt no-till cultivation, crop rotation, drip irrigation, and precision scouting to boost yield while lowering input costs.
+              </p>
+              <div class="km-service-actions">
+                <button type="button" class="km-btn km-btn--primary km-btn--sm" data-ask-bot="What are modern farming techniques like crop rotation and precision agriculture?" data-i18n="ask_ai_btn">
+                  Ask AI →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="km-service-card">
+            <div class="km-service-thumb">
+              <img src="images/service3.jpg" alt="Sustainable ecological agriculture globe">
+              <span class="km-service-tag">Organic &amp; IPM</span>
+            </div>
+            <div class="km-service-body">
+              <div class="km-service-hi">सतत एवं जैविक कृषि</div>
+              <h3 data-i18n="svc3_title">Sustainable Agriculture</h3>
+              <p data-i18n="svc3_desc">
+                Protect soil fertility for future generations with neem-based biopesticides, vermicompost, and Integrated Pest Management (IPM).
+              </p>
+              <div class="km-service-actions">
+                <button type="button" class="km-btn km-btn--primary km-btn--sm" data-ask-bot="How can I use organic pesticides like neem oil for vegetable crops?" data-i18n="ask_ai_btn">
+                  Ask AI →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="km-service-card">
+            <div class="km-service-thumb">
+              <img src="images/news1.jpg" alt="Healthy green crop field inspection">
+              <span class="km-service-tag">Crop Care</span>
+            </div>
+            <div class="km-service-body">
+              <div class="km-service-hi">🌾 फसल प्रबंधन के सुझाव</div>
+              <h3 data-i18n="svc4_title">Crop Management Tips</h3>
+              <p data-i18n="svc4_desc">
+                Get targeted advice for seed treatment, nursery damping-off, wilt, aphids, stem borers, and balanced NPK nutrition.
+              </p>
+              <div class="km-service-actions">
+                <button type="button" class="km-btn km-btn--primary km-btn--sm" data-ask-bot="What are common pest control steps for rice and tomato crops?" data-i18n="ask_ai_btn">
+                  Ask AI →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="km-service-card">
+            <div class="km-service-thumb">
+              <img src="images/service4.jpg" alt="KrishiMitra AI Copilot mobile chat interface">
+              <span class="km-service-tag">9 Languages</span>
+            </div>
+            <div class="km-service-body">
+              <div class="km-service-hi">KrishiMitra AI स्मार्ट बॉट</div>
+              <h3 data-i18n="svc5_title">24x7 Voice &amp; Chat Agri Copilot</h3>
+              <p data-i18n="svc5_desc">
+                Talk or type in 9 Indian languages. Powered by DuckDB RAG + Azure OpenAI with audio read-aloud for complete accessibility.
+              </p>
+              <div class="km-service-actions">
+                <button type="button" class="km-btn km-btn--primary km-btn--sm" data-ask-bot="" data-i18n="bot_card_open">
+                  Open Chat
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="km-service-card">
+            <div class="km-service-thumb">
+              <img src="images/news2.jpg" alt="Sorted harvest produce in crates">
+              <span class="km-service-tag">Post-Harvest</span>
+            </div>
+            <div class="km-service-body">
+              <div class="km-service-hi">भंडारण सुरक्षा एवं KVK मार्गदर्शन</div>
+              <h3 data-i18n="svc6_title">Storage Protection &amp; KVK Support</h3>
+              <p data-i18n="svc6_desc">
+                Reduce storage losses from weevils, adhere to harvest wait periods, and connect with your nearest Krishi Vigyan Kendra.
+              </p>
+              <div class="km-service-actions">
+                <button type="button" class="km-btn km-btn--primary km-btn--sm" data-ask-bot="How to protect harvested rice and pulses from storage pests?" data-i18n="ask_ai_btn">
+                  Ask AI →
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="km-site-footer">
+    <div class="km-container">
+      <div class="km-footer-grid">
+        <div class="km-footer-brand">
+          <a class="km-brand" href="index.html">
+            <span class="km-brand-mark" aria-hidden="true">🌾</span>
+            <span class="km-brand-text">
+              <span class="km-brand-title">कृषि <span>मित्र</span></span>
+              <span class="km-brand-sub">KrishiMitra AI</span>
+            </span>
+          </a>
+          <p data-i18n="foot_desc">Empowering Indian farmers with multilingual AI guidance across 9 languages, verified pesticide dosages, and live govt subsidies.</p>
+        </div>
+        <div class="km-footer-col">
+          <h4 data-i18n="foot_explore">Explore</h4>
+          <ul class="km-footer-links">
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+            <li><a href="service.html" data-i18n="nav_services">Services</a></li>
+            <li><a href="index.html#krishi-salah" data-i18n="nav_salah">Krishi Salah</a></li>
+            <li><a href="testimonial.html" data-i18n="nav_testimonials">Testimonials</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="km-footer-col">
+          <h4 data-i18n="foot_ai">AI Capabilities</h4>
+          <ul class="km-footer-links">
+            <li><a href="#" data-ask-bot="How do I control fruit borer in brinjal?">Crop Disease &amp; Pest QA</a></li>
+            <li><a href="#" data-ask-bot="Which pesticides are banned in India?">Banned Chemical Guardrails</a></li>
+            <li><a href="#" data-ask-bot="Explain PM-KISAN and PM-KUSUM solar pump subsidy">Govt Subsidies &amp; News</a></li>
+            <li><a href="#" data-ask-bot="What is Pre-Harvest Interval (PHI)?">Dosage &amp; PHI Safety</a></li>
+          </ul>
+        </div>
+        <div class="km-footer-col">
+          <h4 data-i18n="foot_help">Helpline &amp; Languages</h4>
+          <ul class="km-footer-links">
+            <li>Kisan Call Center: 1800-180-1551</li>
+            <li>Ranchi, Jharkhand, India</li>
+            <li>EN • हिं • বাং • मरा • ਪੰ • ગુ • தமி • తె • ಕ</li>
+          </ul>
+        </div>
+      </div>
+      <div class="km-footer-bottom">
+        <p>© 2026 कृषि मित्र (KrishiMitra). Built by Rishabh &amp; Shruti.</p>
+        <div class="km-social-links">
+          <a href="https://www.linkedin.com/in/rishabh-pathak-644ab221a/" target="_blank" rel="noopener noreferrer" aria-label="Rishabh LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/shruti-singh-b014a2204/?trk=opento_sprofile_details" target="_blank" rel="noopener noreferrer" aria-label="Shruti LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/custom.js"></script>
+  <!-- KrishiMitra AI Chat Widget v2.2 -->
+  <script>window.KRISHIMITRA_API_BASE = 'https://krishimitra-api.whitebeach-4c6fb054.eastus.azurecontainerapps.io';</script>
+  <script src="js/chatwidget.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
 </html>

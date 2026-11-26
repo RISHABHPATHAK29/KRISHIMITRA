@@ -1,0 +1,22 @@
+# Environment secrets & local runtime DBs
+.env
+.env.*
+!.env.example
+data/callbacks.db
+data/callbacks.db-*
+data/gold/
+deploy/deployed_api_url.txt
+
+# Intermediate / large raw data & caches
+data/raw/
+data/processed/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.log
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

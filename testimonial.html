@@ -1,258 +1,223 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-   <head>
-      <!-- basic -->
-      <meta charset="utf-8">
-      <meta http-equiv="X-UA-Compatible" content="IE=edge">
-      <!-- mobile metas -->
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <meta name="viewport" content="initial-scale=1, maximum-scale=1">
-      <!-- site metas -->
-      <title>कृषि मित्र</title>
-      <meta name="keywords" content="">
-      <meta name="description" content="">
-      <meta name="author" content="">
-      <!-- bootstrap css -->
-      <link rel="stylesheet" href="css/bootstrap.min.css">
-      <!-- style css -->
-      <link rel="stylesheet" href="css/style.css">
-      <!-- Responsive-->
-      <link rel="stylesheet" href="css/responsive.css">
-      <!-- fevicon -->
-      <link rel="icon" href="images/fevicon.png" type="image/gif" />
-      <!-- Tweaks for older IEs-->
-      <link rel="stylesheet" href="css/owl.carousel.min.css">
-      <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
-      <link rel="stylesheet" href="css/bootstrap-datepicker.min.css">
-      <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script><![endif]-->
-   </head>
-   <!-- body -->
-   <body class="main-layout inner_page testimonail_page">
-      <!-- loader  -->
-      <div class="loader_bg">
-         <div class="loader"><img src="images/loading.gif" alt="#"/></div>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testimonials — कृषि मित्र (KrishiMitra)</title>
+  <meta name="description" content="Read stories from Indian farmers using KrishiMitra AI across multiple Indian languages for crop disease advice and sustainable yields.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/chatwidget.css">
+</head>
+<body>
+  <header class="km-site-header">
+    <div class="km-container km-nav-inner">
+      <a class="km-brand" href="index.html">
+        <span class="km-brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2C7 6 5 11 5 15a7 7 0 0 0 14 0c0-4-2-9-7-13z"/>
+            <path d="M12 9v13"/>
+          </svg>
+        </span>
+        <span class="km-brand-text">
+          <span class="km-brand-title">कृषि <span>मित्र</span></span>
+          <span class="km-brand-sub">KrishiMitra AI</span>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="km-nav-links" id="km-nav-links">
+          <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+          <li><a href="about.html" data-i18n="nav_about">About</a></li>
+          <li><a href="service.html" data-i18n="nav_services">Services</a></li>
+          <li><a href="index.html#krishi-salah" data-i18n="nav_salah">Krishi Salah</a></li>
+          <li><a class="active" href="testimonial.html" data-i18n="nav_testimonials">Testimonials</a></li>
+          <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="km-nav-actions">
+        <select id="km-site-lang" class="km-lang-select" aria-label="Website Language"></select>
+        <button type="button" class="km-btn km-btn--primary km-btn--sm" data-ask-bot="" data-i18n="nav_cta">💬 Ask AI Assistant</button>
+        <button type="button" class="km-nav-toggle" id="km-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
       </div>
-      <!-- end loader -->
-      <div class="full_bg">
-         <!-- header -->
-         <header class="header-area">
-            <div class="container-fluid">
-               <div class="row d_flex">
-                  <div class=" col-md-2 col-sm-3">
-                     <div class="logo">
-                        <a href="index.html">कृषि<span>मित्र</span></a>
-                     </div>
-                  </div>
-                  <div class="col-md-8 col-sm-9">
-                     <div class="navbar-area">
-                        <nav class="site-navbar">
-                           <ul>
-                              <li><a href="index.html">Home</a></li>
-                              <li><a href="about.html">About</a></li>
-                              <li><a href="service.html">Service</a></li>
-                              <li><a class="active" href="testimonial.html">Testimonial</a></li>
-                              <li><a href="contact.html">Contact</a></li>
-                           </ul>
-                           <button class="nav-toggler">
-                           <span></span>
-                           </button>
-                        </nav>
-                     </div>
-                  </div>
-                  <div class="col-md-2 padd_0 d_none">
-                     <ul class="email text_align_right">
-                        </li>
-                     </ul>
-                  </div>
-               </div>
-            </div>
-         </header>
-         <!-- end header inner -->
+    </div>
+  </header>
+
+  <main>
+    <section class="km-page-hero">
+      <div class="km-container">
+        <span class="km-eyebrow" data-i18n="test_eyebrow">Farmer Stories</span>
+        <h1 data-i18n="test_page_title">Voices From Indian Farms</h1>
+        <p data-i18n="test_page_sub">
+          Real experiences from farmers using KrishiMitra for faster, safer, and more informed crop decisions.
+        </p>
       </div>
-      <!-- end banner -->
-     <!-- customers -->
-     <div class="customers">
-      <div class="clients_bg">
-         <div class="container">
-            <div class="row">
-               <div class="col-sm-12">
-                  <div class="titlepage text_align_left">
-                      <span>शंसापत्र</span>
-                      <h2>TESTIMONIAL</h2>
-                  </div>
-               </div>
+    </section>
+
+    <section class="km-section km-section--soft">
+      <div class="km-container">
+        <div class="km-testimonials-grid">
+          <article class="km-testimonial-card">
+            <div class="km-testimonial-head">
+              <img class="km-avatar" src="images/customer1.jpg" alt="Ramesh - Farmer">
+              <div class="km-testimonial-meta">
+                <h4>रमेश (Ramesh)</h4>
+                <div class="km-testimonial-role">Field Crop Farmer</div>
+              </div>
             </div>
-         </div>
+            <div class="km-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="km-testimonial-quote">
+              “यह साइट खेती के हर पहलू में मदद करती है, चाहे वह बीज का चुनाव हो, फसल उगाने के तरीके हों या फिर फसल को बेहतर कीमत पर बेचने की जानकारी। मुझे खासतौर पर इसमें दिए गए सलाहकार फीचर्स पसंद आए, जो किसी विशेषज्ञ की तरह मार्गदर्शन करते हैं।”
+            </p>
+          </article>
+
+          <article class="km-testimonial-card">
+            <div class="km-testimonial-head">
+              <img class="km-avatar" src="images/customer2.jpg" alt="Kriti Vasudev - Farmer">
+              <div class="km-testimonial-meta">
+                <h4>कृति वासुदेव (Kriti Vasudev)</h4>
+                <div class="km-testimonial-role">Progressive Farmer</div>
+              </div>
+            </div>
+            <div class="km-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="km-testimonial-quote">
+              “यह ऐप खेती-किसानी से जुड़ी हर ज़रूरी जानकारी को आसान और प्रभावी तरीके से किसानों तक पहुंचाता है। नई तकनीकों और आधुनिक तरीकों से पैदावार बढ़ाने और खर्च कम करने में बड़ी मदद मिली है। धन्यवाद!”
+            </p>
+          </article>
+
+          <article class="km-testimonial-card">
+            <div class="km-testimonial-head">
+              <img class="km-avatar" src="images/customer6.jpg" alt="Mohan - Farmer">
+              <div class="km-testimonial-meta">
+                <h4>मोहन (Mohan)</h4>
+                <div class="km-testimonial-role">Smallholder Farmer</div>
+              </div>
+            </div>
+            <div class="km-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="km-testimonial-quote">
+              “पहले मुझे अपनी फसलों के लिए सही जानकारी ढूंढने में काफी समय लगता था। लेकिन इस साइट की मदद से मुझे हर जानकारी तुरंत मिल जाती है। इसमें दिए गए उन्नत तकनीकों के सुझाव बेहद लाभदायक हैं।”
+            </p>
+          </article>
+
+          <article class="km-testimonial-card">
+            <div class="km-testimonial-head">
+              <img class="km-avatar" src="images/customer4.jpg" alt="Yashoda Devi - Farmer">
+              <div class="km-testimonial-meta">
+                <h4>यशोदा देवी (Yashoda Devi)</h4>
+                <div class="km-testimonial-role">Horticulture Farmer</div>
+              </div>
+            </div>
+            <div class="km-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="km-testimonial-quote">
+              “इस साइट ने मुझे सिखाया कि कैसे कम लागत में ज्यादा उत्पादन किया जा सकता है। साइट पर उपलब्ध विशेषज्ञ सलाह और तुरंत मिलने वाले उत्तरों ने मुझे आत्मनिर्भर बनाया है।”
+            </p>
+          </article>
+
+          <article class="km-testimonial-card">
+            <div class="km-testimonial-head">
+              <img class="km-avatar" src="images/customer5.jpg" alt="Ramlal Yadav - Farmer">
+              <div class="km-testimonial-meta">
+                <h4>रामलाल यादव</h4>
+                <div class="km-testimonial-role">Tractor &amp; Grain Farmer</div>
+              </div>
+            </div>
+            <div class="km-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="km-testimonial-quote">
+              “मैं एक छोटे किसान के रूप में हमेशा नई तकनीकों और सही जानकारी के लिए संघर्ष करता था। इस साइट ने मुझे उन्नत खेती के तरीके और कीट प्रबंधन के बारे में सटीक जानकारी दी। अब मैं ज्यादा आत्मविश्वास के साथ खेती कर रहा हूँ।”
+            </p>
+          </article>
+
+          <article class="km-testimonial-card">
+            <div class="km-testimonial-head">
+              <img class="km-avatar" src="images/customer3.jpg" alt="Mohan Singh - Farmer">
+              <div class="km-testimonial-meta">
+                <h4>मोहन सिंह</h4>
+                <div class="km-testimonial-role">Vegetable Grower</div>
+              </div>
+            </div>
+            <div class="km-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="km-testimonial-quote">
+              “मैं खेती में हमेशा नई चीजें सीखने की कोशिश करता हूं। इस साइट ने मुझे न केवल फसल प्रबंधन की सही जानकारी दी, बल्कि सुरक्षित दवाओं और खाद के सही उपयोग में भी मदद की।”
+            </p>
+          </article>
+        </div>
+
+        <div style="text-align:center; margin-top:44px;">
+          <button type="button" class="km-btn km-btn--primary" data-ask-bot="" data-i18n="hero_cta_bot">
+            🌾 Ask KrishiMitra AI Your Question Now
+          </button>
+        </div>
       </div>
-      <!-- start slider section -->
-      <div id="myCarousel" class="carousel slide clients_banner" data-ride="carousel">
-         <ol class="carousel-indicators">
-            <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
-            <li data-target="#myCarousel" data-slide-to="1"></li>
-            <li data-target="#myCarousel" data-slide-to="2"></li>
-         </ol>
-         <div class="carousel-inner">
-            <div class="carousel-item active">
-               <div class="container">
-                  <div class="carousel-caption relative">
-                     <div class="row d_flex">
-                        <div class="col-md-6">
-                           <div class="custom">
-                              <div class="d_flex">
-                                 <i><img src="images/customer1.jpg" alt="#"/></i>
-                                 <div class="clint">
-                                   <h4>RAMESH</h4>
-                                   <span>Farmer</span>
-                                 </div>
-                              </div>
-                               <p>यह साइट खेती के हर पहलू में मदद करती है, चाहे वह बीज का चुनाव हो, फसल उगाने के तरीके हों या फिर फसल को बेहतर कीमत पर बेचने की जानकारी। मुझे खासतौर पर इसमें दिए गए सलाहकार फीचर्स पसंद आए, जो किसी विशेषज्ञ की तरह मार्गदर्शन करते हैं। यह सच में हर किसान के लिए बहुत उपयोगी है। </p>
-                               <img src="images/test.png" alt="#"/>
-                           </div>
-                        </div>
-                        <div class="col-md-6">
-                           <div class="custom">
-                              <div class="d_flex">
-                                 <i><img src="images/customer2.jpg" alt="#"/></i>
-                                 <div class="clint">
-                                   <h4>KRITI VASUDEV</h4>
-                                   <span>Farmer</span>
-                                 </div>
-                              </div>
-                               <p>यह ऐप खेती-किसानी से जुड़ी हर ज़रूरी जानकारी को आसान और प्रभावी तरीके से किसानों तक पहुंचाता है। मौसम की सटीक जानकारी, फसल के उचित प्रबंधन के टिप्स, और बाज़ार में फसल के सही दाम जैसी सुविधाएं इस ऐप को बेहद खास बनाती हैं।
-                                 इसके अलावा, यह किसानों को नई तकनीकों और आधुनिक खेती के तरीकों से भी परिचित कराता है, जिससे उनकी पैदावार बढ़ाने और खर्च कम करने में मदद मिलती है।
-                                 मेरे अनुभव में, यह ऐप किसानों की ज़िंदगी आसान बनाने और उनकी आय को बढ़ाने में एक बड़ा कदम है।
-                                 यह खेती के क्षेत्र में एक सकारात्मक बदलाव का प्रतीक है। धन्यवाद! 🌾😊</p>
-                               <img src="images/test.png" alt="#"/>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-            <div class="carousel-item">
-               <div class="container">
-                  <div class="carousel-caption relative">
-                    <div class="row d_flex">
-                        <div class="col-md-6">
-                           <div class="custom">
-                              <div class="d_flex">
-                                 <i><img src="images/customer6.jpg" alt="#"/></i>
-                                 <div class="clint">
-                                   <h4>MOHAN</h4>
-                                   <span>Farmer</span>
-                                 </div>
-                              </div>
-                               <p>पहले मुझे अपनी फसलों के लिए सही जानकारी ढूंढने में काफी समय लगता था। लेकिन इस साइट की मदद से मुझे हर जानकारी तुरंत मिल जाती है। इसमें दिए गए उन्नत तकनीकों के सुझाव और सरकार की योजनाओं की जानकारी बेहद लाभदायक हैं। </p>
-                               <img src="images/test.png" alt="#"/>
-                           </div>
-                        </div>
-                        <div class="col-md-6">
-                           <div class="custom">
-                              <div class="d_flex">
-                                 <i><img src="images/customer4.jpg" alt="#"/></i>
-                                 <div class="clint">
-                                   <h4>Yashoda devi</h4>
-                                   <span>Farmer</span>
-                                 </div>
-                              </div>
-                               <p>इस साइट ने मुझे सिखाया कि कैसे कम लागत में ज्यादा उत्पादन किया जा सकता है। साइट पर उपलब्ध विशेषज्ञ सलाह और लाइव अपडेट्स ने मुझे आत्मनिर्भर बनाया है। यह सच में खेती-किसानी में क्रांति लाने वाली साइट है। </p>
-                               <img src="images/test.png" alt="#"/>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-            <div class="carousel-item">
-               <div class="container">
-                  <div class="carousel-caption relative">
-                    <div class="row d_flex">
-                        <div class="col-md-6">
-                           <div class="custom">
-                              <div class="d_flex">
-                                 <i><img src="images/customer5.jpg" alt="#"/></i>
-                                 <div class="clint">
-                                   <h4>रामलाल यादव</h4>
-                                   <span>Farmer</span>
-                                 </div>
-                              </div>
-                               <p>मैं, रामलाल यादव, एक छोटे किसान के रूप में हमेशा नई तकनीकों और बाजार की सही जानकारी के लिए संघर्ष करता था। इस साइट ने मुझे मौसम की जानकारी, उन्नत खेती के तरीके और फसल के सही दाम के बारे में सटीक जानकारी दी। अब मैं ज्यादा आत्मविश्वास के साथ अपनी खेती कर रहा हूं। </p>
-                               <img src="images/test.png" alt="#"/>
-                           </div>
-                        </div>
-                        <div class="col-md-6">
-                           <div class="custom">
-                              <div class="d_flex">
-                                 <i><img src="images/customer3.jpg" alt="#"/></i>
-                                 <div class="clint">
-                                   <h4> मोहन सिंह</h4>
-                                   <span>Farmer</span>
-                                 </div>
-                              </div>
-                               <p>मेरा नाम मोहन सिंह है और मैं खेती में हमेशा नई चीजें सीखने की कोशिश करता हूं। इस साइट ने मुझे न केवल फसल प्रबंधन की सही जानकारी दी, बल्कि सरकारी योजनाओं का लाभ उठाने में भी मदद की। यह साइट मेरी मेहनत को सही दिशा देने में सहायक साबित हुई है। </p>
-                               <img src="images/test.png" alt="#"/>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-         <a class="carousel-control-prev" href="#myCarousel" role="button" data-slide="prev">
-         <i class="fa fa-angle-left" aria-hidden="true"></i>
-         <span class="sr-only">Previous</span>
-         </a>
-         <a class="carousel-control-next" href="#myCarousel" role="button" data-slide="next">
-         <i class="fa fa-angle-right" aria-hidden="true"></i>
-         <span class="sr-only">Next</span>
-         </a>
+    </section>
+  </main>
+
+  <footer class="km-site-footer">
+    <div class="km-container">
+      <div class="km-footer-grid">
+        <div class="km-footer-brand">
+          <a class="km-brand" href="index.html">
+            <span class="km-brand-mark" aria-hidden="true">🌾</span>
+            <span class="km-brand-text">
+              <span class="km-brand-title">कृषि <span>मित्र</span></span>
+              <span class="km-brand-sub">KrishiMitra AI</span>
+            </span>
+          </a>
+          <p data-i18n="foot_desc">Empowering Indian farmers with multilingual AI guidance across 9 languages, verified pesticide dosages, and live govt subsidies.</p>
+        </div>
+        <div class="km-footer-col">
+          <h4 data-i18n="foot_explore">Explore</h4>
+          <ul class="km-footer-links">
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+            <li><a href="service.html" data-i18n="nav_services">Services</a></li>
+            <li><a href="index.html#krishi-salah" data-i18n="nav_salah">Krishi Salah</a></li>
+            <li><a href="testimonial.html" data-i18n="nav_testimonials">Testimonials</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="km-footer-col">
+          <h4 data-i18n="foot_ai">AI Capabilities</h4>
+          <ul class="km-footer-links">
+            <li><a href="#" data-ask-bot="How do I control fruit borer in brinjal?">Crop Disease &amp; Pest QA</a></li>
+            <li><a href="#" data-ask-bot="Which pesticides are banned in India?">Banned Chemical Guardrails</a></li>
+            <li><a href="#" data-ask-bot="Explain PM-KISAN and PM-KUSUM solar pump subsidy">Govt Subsidies &amp; News</a></li>
+            <li><a href="#" data-ask-bot="What is Pre-Harvest Interval (PHI)?">Dosage &amp; PHI Safety</a></li>
+          </ul>
+        </div>
+        <div class="km-footer-col">
+          <h4 data-i18n="foot_help">Helpline &amp; Languages</h4>
+          <ul class="km-footer-links">
+            <li>Kisan Call Center: 1800-180-1551</li>
+            <li>Ranchi, Jharkhand, India</li>
+            <li>EN • हिं • বাং • मरा • ਪੰ • ગુ • தமி • తె • ಕ</li>
+          </ul>
+        </div>
       </div>
-   </div>
- 
-      <!-- end contact -->
-      <!--  footer -->
-<footer>
-   <div class="footer">
-      <div class="container">
-         <div class="col-lg-3 col-md-6">
-            <div class="hedingh3 text_align_left">
-                  <h3> Explore</h3>
-                     <ul class="menu_footer">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="service.html">Service</a></li>
-                        <li><a href="testimonial.html">testimonials</a></li>
-                        <li><a href="contact.html">Contact us</a></li>
-                        </ul>
-                         </div>
-                         </div>
-                        <iframe src='https://webchat.botframework.com/embed/krishimitraai-bot?s=4dOwRFMD4QE.PUlgM0_gm3C9h6P2eyLTsh1XEEov1C7HGxGOIljPTcY'  style='min-width: 800px; width: 50%; min-height: 300px;'></iframe>
-               <div class="copyright">
-               <div class="container">
-                  <div class="row d_flex">
-                     <div class="col-md-8">
-                        <p>© 2024 All Rights Reserved.Design by rishabh and shruti</p>
-                     </div>
-                     <div class="col-md-4">
-                           <ul class="social_icon ">
-                              <li><a href="https://www.linkedin.com/in/rishabh-pathak-644ab221a/"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
-                              <li><a href="https://www.linkedin.com/in/shruti-singh-b014a2204/?trk=opento_sprofile_details"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
-                           </ul>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </footer>
-      <!-- end footer -->
-      <!-- Javascript files-->
-      <script src="js/jquery.min.js"></script>
-      <script src="js/bootstrap.bundle.min.js"></script>
-      <script src="js/jquery-3.0.0.min.js"></script>
-      <script src="js/owl.carousel.min.js"></script>
-      <script src="js/bootstrap-datepicker.min.js"></script>
-      <script src="js/custom.js"></script>
-   </body>
+      <div class="km-footer-bottom">
+        <p>© 2026 कृषि मित्र (KrishiMitra). Built by Rishabh &amp; Shruti.</p>
+        <div class="km-social-links">
+          <a href="https://www.linkedin.com/in/rishabh-pathak-644ab221a/" target="_blank" rel="noopener noreferrer" aria-label="Rishabh LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/shruti-singh-b014a2204/?trk=opento_sprofile_details" target="_blank" rel="noopener noreferrer" aria-label="Shruti LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/custom.js"></script>
+  <!-- KrishiMitra AI Chat Widget v2.2 -->
+  <script>window.KRISHIMITRA_API_BASE = 'https://krishimitra-api.whitebeach-4c6fb054.eastus.azurecontainerapps.io';</script>
+  <script src="js/chatwidget.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
 </html>

@@ -1,0 +1,148 @@
+name: Deploy KrishiMitra API to Azure Container Apps
+
+on:
+  workflow_dispatch:
+
+env:
+  RESOURCE_GROUP: krishimitra-rg
+  ACR_NAME: krishimitraacr
+  APP_NAME: krishimitra-api
+  APP_ENV_NAME: krishimitra-env
+  LOCATION: eastus
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    name: Build & Deploy API
+
+    steps:
+      # ── 1. Checkout ──────────────────────────────────────────────────────
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ── 2. Azure login ───────────────────────────────────────────────────
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+          # To create this secret:
+          # az ad sp create-for-rbac --name "krishimitra-deploy" \
+          #   --role contributor \
+          #   --scopes /subscriptions/<YOUR_SUBSCRIPTION_ID>/resourceGroups/krishimitra-rg \
+          #   --sdk-auth
+          # Then add the JSON output as AZURE_CREDENTIALS in GitHub Secrets
+
+      - name: Download DuckDB from Blob Storage
+        env:
+          STORAGE_ACCOUNT_NAME: ${{ secrets.STORAGE_ACCOUNT_NAME }}
+          STORAGE_ACCOUNT_KEY: ${{ secrets.STORAGE_ACCOUNT_KEY }}
+        run: |
+          mkdir -p data/gold
+          if [ ! -s "data/gold/krishimitra.duckdb" ]; then
+            if [ -z "$STORAGE_ACCOUNT_NAME" ] || [ -z "$STORAGE_ACCOUNT_KEY" ]; then
+              echo "::error::Set STORAGE_ACCOUNT_NAME and STORAGE_ACCOUNT_KEY GitHub secrets, or include the database in the build context."
+              exit 1
+            fi
+            az storage blob download \
+              --account-name "$STORAGE_ACCOUNT_NAME" \
+              --account-key "$STORAGE_ACCOUNT_KEY" \
+              --container-name krishidata \
+              --name krishimitra.duckdb \
+              --file data/gold/krishimitra.duckdb \
+              --overwrite \
+              --output none
+          fi
+          test -s "data/gold/krishimitra.duckdb" || {
+            echo "::error::DuckDB is missing; upload it to the krishidata blob container before deploying."
+            exit 1
+          }
+
+      # ── 3. Build & push image via ACR Tasks ──────────────────────────────
+      - name: Build and push Docker image
+        run: |
+          az acr build \
+            --registry ${{ env.ACR_NAME }} \
+            --image krishimitra-api:${{ github.sha }} \
+            --image krishimitra-api:latest \
+            --file api/Dockerfile \
+            .
+
+      # ── 5. Deploy to Container Apps ───────────────────────────────────────
+      - name: Deploy to Azure Container Apps
+        env:
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          AZURE_OPENAI_KEY: ${{ secrets.AZURE_OPENAI_KEY }}
+          AZURE_OPENAI_DEPLOYMENT: ${{ secrets.AZURE_OPENAI_DEPLOYMENT }}
+          CORS_ORIGIN: ${{ secrets.CORS_ORIGIN }}
+          CALLBACK_TO_EMAIL: ${{ secrets.CALLBACK_TO_EMAIL }}
+          GOOGLE_SCRIPT_WEBHOOK_URL: ${{ secrets.GOOGLE_SCRIPT_WEBHOOK_URL }}
+        run: |
+          if [ -z "$AZURE_OPENAI_ENDPOINT" ] || [ -z "$AZURE_OPENAI_KEY" ]; then
+            echo "::error::Set AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_KEY GitHub secrets before deploying."
+            exit 1
+          fi
+
+          SECRET_ARGS=("openai-key=$AZURE_OPENAI_KEY")
+          ENV_ARGS=(
+            "AZURE_OPENAI_ENDPOINT=$AZURE_OPENAI_ENDPOINT"
+            "AZURE_OPENAI_KEY=secretref:openai-key"
+            "AZURE_OPENAI_DEPLOYMENT=${AZURE_OPENAI_DEPLOYMENT:-gpt-4o-mini}"
+            "CORS_ORIGIN=${CORS_ORIGIN:-*}"
+            "CALLBACK_TO_EMAIL=${CALLBACK_TO_EMAIL:-}"
+          )
+          if [ -n "$GOOGLE_SCRIPT_WEBHOOK_URL" ]; then
+            SECRET_ARGS+=("gs-webhook=$GOOGLE_SCRIPT_WEBHOOK_URL")
+            ENV_ARGS+=("GOOGLE_SCRIPT_WEBHOOK_URL=secretref:gs-webhook")
+          fi
+
+          az containerapp secret set \
+            --name ${{ env.APP_NAME }} \
+            --resource-group ${{ env.RESOURCE_GROUP }} \
+            --secrets "${SECRET_ARGS[@]}" \
+            --output none
+
+          az containerapp update \
+            --name ${{ env.APP_NAME }} \
+            --resource-group ${{ env.RESOURCE_GROUP }} \
+            --image ${{ env.ACR_NAME }}.azurecr.io/krishimitra-api:${{ github.sha }} \
+            --set-env-vars "${ENV_ARGS[@]}" \
+            --output none
+          echo "✅ Container App updated to image: ${{ github.sha }}"
+
+      # ── 6. Health check ───────────────────────────────────────────────────
+      - name: Health check
+        run: |
+          API_URL=$(az containerapp show \
+            --name ${{ env.APP_NAME }} \
+            --resource-group ${{ env.RESOURCE_GROUP }} \
+            --query "properties.configuration.ingress.fqdn" \
+            --output tsv)
+
+          FULL_URL="https://$API_URL"
+          echo "API_URL=$FULL_URL" >> $GITHUB_ENV
+
+          HEALTH=""
+          for attempt in $(seq 1 18); do
+            HEALTH=$(curl --fail --silent "$FULL_URL/api/health" || true)
+            if echo "$HEALTH" | jq -e '.database == "connected" and .record_count > 0 and .llm == "connected"' > /dev/null 2>&1; then
+              break
+            fi
+            sleep 10
+          done
+          echo "$HEALTH" | jq -e '.database == "connected" and .record_count > 0 and .llm == "connected"' > /dev/null || {
+            echo "::error::API health check failed or database/LLM is not ready."
+            echo "$HEALTH"
+            exit 1
+          }
+          echo "✅ API, database, and LLM health checks passed: $FULL_URL/api/health"
+
+      # ── 7. Summary ────────────────────────────────────────────────────────
+      - name: Deployment summary
+        run: |
+          echo "## 🌾 KrishiMitra API Deployed" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Field | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "|:---|:---|" >> $GITHUB_STEP_SUMMARY
+          echo "| **API URL** | $API_URL |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Health** | $API_URL/api/health |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Image** | krishimitra-api:${{ github.sha }} |" >> $GITHUB_STEP_SUMMARY

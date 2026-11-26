@@ -1,0 +1,30 @@
+.git
+.github
+.gitignore
+.dockerignore
+.vscode
+.DS_Store
+
+# Never upload local secrets or runtime callback SQLite DB into ACR context
+.env
+.env.*
+data/callbacks.db*
+data/raw
+data/processed
+
+# Frontend static assets & helper scripts not needed inside FastAPI container
+*.html
+*.md
+css
+js
+images
+fonts
+scripts
+deploy
+
+# Python caches
+__pycache__
+*.py[cod]
+.venv
+venv
+*.log
