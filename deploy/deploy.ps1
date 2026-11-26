@@ -120,10 +120,42 @@ az acr build `
     --registry $AcrName `
     --image "krishimitra-api:latest" `
     --file (Join-Path $ROOT "api\Dockerfile") `
+    --no-logs `
+    --output none `
     $ROOT
 if ($LASTEXITCODE -ne 0) {
     Write-Error "ACR image build failed."
     exit $LASTEXITCODE
+}
+
+$BUILD_ID = az acr task list-runs `
+    --registry $AcrName `
+    --top 1 `
+    --query "[0].runId" `
+    --output tsv
+if ($LASTEXITCODE -ne 0 -or -not $BUILD_ID) {
+    Write-Error "Could not retrieve the ACR build run ID."
+    exit 1
+}
+
+$BUILD_STATUS = "Queued"
+$BUILD_WAIT = 0
+while ($BUILD_STATUS -in @("Queued", "Started", "Running") -and $BUILD_WAIT -lt 1800) {
+    Start-Sleep -Seconds 10
+    $BUILD_STATUS = az acr task show-run `
+        --registry $AcrName `
+        --run-id $BUILD_ID `
+        --query status `
+        --output tsv
+    if ($LASTEXITCODE -ne 0) {
+        Write-Error "Could not read ACR build status for $BUILD_ID."
+        exit $LASTEXITCODE
+    }
+    $BUILD_WAIT += 10
+}
+if ($BUILD_STATUS -ne "Succeeded") {
+    Write-Error "ACR image build $BUILD_ID ended with status $BUILD_STATUS."
+    exit 1
 }
 
 Write-Host "      ✅ Image pushed to $AcrName.azurecr.io/krishimitra-api:latest" -ForegroundColor Green
